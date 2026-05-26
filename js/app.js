@@ -39,6 +39,27 @@ const comidas = [
     imagen:
       "https://comeryrascar.com/wp-content/uploads/2022/02/Ensalada_Cesar-web-553x458-1.jpg",
   },
+  {
+    titulo: "Paella Valenciana",
+    descripcion:
+      "Tradicional arroz español cocinado con azafrán, pollo, conejo, judías verdes, garrofó y un toque de romero fresco.",
+    imagen:
+      "https://olorahierbabuena.com/wp-content/uploads/2019/10/paella-caracoles-m.jpg",
+  },
+  {
+    titulo: "Ramen Tonkotsu",
+    descripcion:
+      "Sopa japonesa con fideos artesanales, un espeso caldo a base de hueso de cerdo, huevo nitamago, chashu y alga nori.",
+    imagen:
+      "https://www.foodandwine.com/thmb/0AXGLeY6dYnY8sEXFqxBa8opDrs=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Tonkotsu-Ramen-FT-BLOG1122-8fe6c12d609a4fd4ab246bea3aae140e.jpg",
+  },
+  {
+    titulo: "Ceviche Peruano",
+    descripcion:
+      "Trozos de pescado fresco marinados en jugo de limón puro, acompañados de cebolla morada, ají limo, maíz tierno y camote.",
+    imagen:
+      "https://cdn0.recetasgratis.net/es/posts/7/4/1/ceviche_peruano_18147_orig.jpg",
+  },
 ];
 
 const catalogContainer = document.getElementById("catalog-container");
@@ -47,7 +68,7 @@ const noResults = document.getElementById("no-results");
 const themeToggle = document.getElementById("theme-toggle");
 
 function renderCatalog(items) {
-  catalogContainer.innerHTML = ""; // Limpiar contenedor
+  catalogContainer.innerHTML = "";
 
   if (items.length === 0) {
     noResults.classList.remove("hidden");
@@ -84,15 +105,11 @@ searchInput.addEventListener("input", (e) => {
   renderCatalog(filteredComidas);
 });
 
-themeToggle.addEventListener("click", () => {
-  const currentTheme = document.documentElement.getAttribute("data-theme");
-
-  if (currentTheme === "dark") {
-    document.documentElement.removeAttribute("data-theme");
-    themeToggle.textContent = "🌙 Modo Oscuro";
-  } else {
+themeToggle.addEventListener("change", (e) => {
+  if (e.target.checked) {
     document.documentElement.setAttribute("data-theme", "dark");
-    themeToggle.textContent = "☀️ Modo Claro";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
   }
 });
 
