@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Comidas Gastronómicas</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Menú Delicioso</h1>
+      <div class="controls">
+        <input type="text" id="search-input" placeholder="Buscar comida..." />
+        <button id="theme-toggle" class="btn-toggle">Modo Oscuro</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="catalog-container" class="catalog-grid"></section>
+
+      <div id="no-results" class="hidden">
+        <p>No se encontraron resultados para tu búsqueda.</p>
+      </div>
+    </main>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
